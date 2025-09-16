@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link href="assets/css/style.css" rel="stylesheet">
+<title>Villian Corporation</title>
+
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="home.html">
+      <img src="assets/images/logo1.png" alt="logo" class="logo-nav">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="study.html">MyStudy</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="datatables.html">Datatable</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container main-content">
+  <!-- Carousel Banner -->
+  <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="assets/images/banner1.gif" class="d-block w-100" alt="banner1">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/images/banner2.gif" class="d-block w-100" alt="banner2">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/images/banner3.gif" class="d-block w-100" alt="banner3">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+  
+  <div class="row mt-4">
+    <div class="col-lg-8">
+      <h2>Welcome — Personal Profile</h2>
+      <p>Ini adalah halaman <strong>Home</strong> saya. personal profile saya di sini </p>
+      <ul>
+        <li>Nama: <strong>Villian Shah Akwa</strong></li>
+        <li>Program Studi: <strong>Teknik Informatika</strong></li>
+        <li>Email: <strong>shahakwavillian@gmail.com</strong></li>
+      </ul>
+      <p>Gunakan navigasi di atas untuk berpindah antar halaman (MyStudy, Gallery, Datatable, Login) untuk navigasi loginnya (username = admin, Password = 12345)</p>
+    </div>
+    <aside class="col-lg-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Links Eksternal</h5>
+          <div class="sidebar-links">
+            <a href="https://nfacademy.id" target="_blank">nfacademy.id</a>
+            <a href="https://nurulfikri.ac.id" target="_blank">nurulfikri.ac.id</a>
+            <a href="https://kemendikbut.id" target="_blank">kemendikbud.id</a>
+            <a href="https://dicoding.com" target="_blank">dicoding.com</a>
+            <a href="https://progate.com" target="_blank">progate.com</a>
+          </div>
+        </div>
+      </div>
+      
+    <div class="card text-center">
+  <div class="card-body">
+    <h6>Tentang Pembuat</h6>
+
+    <!-- Foto profil kecil (klik = buka modal) -->
+    <img src="assets/images/pappili.jpg" 
+         alt="Foto Profil" 
+         class="img-fluid rounded-circle mb-3" 
+         style="max-width: 120px; cursor: pointer;"
+         data-bs-toggle="modal" data-bs-target="#profilModal">
+
+    <p>Nama: Villian Shah Akwa<br>Kampus: Universitas Muhammadiyah Jakarta</p>
+    <p>Sosial: 
+      <a href="https://www.Instagram.com/Villnshkw/">Instagram</a>
+    </p>
+  </div>
+</div>
+
+<!-- Modal (gambar besar) -->
+<div class="modal fade" id="profilModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-transparent border-0">
+      <img src="assets/images/pappili.jpg" class="img-fluid rounded" alt="Foto Profil Besar">
+    </div>
+  </div>
+</div>
+    </aside>
+</div>
+</div>
+
+ <div class="container main-content">
+    <!-- konten home -->
+  </div>
+
+<footer>
+  <div class="container text-center">
+    <p>&copy; 2025 - Villian Shah Akwa</p>
+    <div class="social-icons mt-2">
+      <a href="https://facebook.com" target="_blank" class="text-white me-3">
+        <i class="bi bi-facebook"></i>
+      </a>
+      <a href="https://instagram.com" target="_blank" class="text-white me-3">
+        <i class="bi bi-instagram"></i>
+      </a>
+      <a href="https://twitter.com" target="_blank" class="text-white me-3">
+        <i class="bi bi-twitter-x"></i>
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="text-white">
+        <i class="bi bi-linkedin"></i>
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/script.js"></script>
+</body>
+</html>

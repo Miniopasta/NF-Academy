@@ -1,0 +1,3 @@
+Images in assets/images/
+CSS in assets/css/style.css
+JS in assets/js/script.js
