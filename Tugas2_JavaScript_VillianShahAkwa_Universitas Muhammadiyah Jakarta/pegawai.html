@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Pegawai Interaktif</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 90%;
+      background: #fff;
+      margin-top: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    thead {
+      background-color: #007BFF;
+      color: #fff;
+    }
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    tfoot {
+      background-color: #007BFF;
+      color: #fff;
+      font-weight: bold;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      width: 90%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    form input, form select, form button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    form input, form select {
+      flex: 1 1 200px;
+    }
+    form button {
+      background-color: #007BFF;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      flex: 1 1 100px;
+    }
+    form button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Data Pegawai Interaktif</h1>
+
+  <form id="pegawaiForm">
+    <input type="text" id="nama" placeholder="Nama Pegawai" required>
+    <input type="number" id="umur" placeholder="Umur" required>
+    <select id="jabatan" required>
+      <option value="">Pilih Jabatan</option>
+      <option value="Manajer">Manajer</option>
+      <option value="Asisten Manajer">Asisten Manajer</option>
+      <option value="Staff">Staff</option>
+    </select>
+    <select id="status" required>
+      <option value="">Status</option>
+      <option value="Menikah">Menikah</option>
+      <option value="Belum Menikah">Belum Menikah</option>
+    </select>
+    <button type="submit">Tambah Pegawai</button>
+  </form>
+
+  <table id="pegawaiTable">
+    <thead>
+      <tr>
+        <th>Nama Pegawai</th>
+        <th>Umur</th>
+        <th>Jabatan</th>
+        <th>Status</th>
+        <th>Gaji Pokok</th>
+        <th>Tunjangan Jabatan</th>
+        <th>BPJS</th>
+        <th>Tunjangan Keluarga</th>
+        <th>Total Gaji</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Data Pegawai akan muncul di sini -->
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="8">Total Keseluruhan</td>
+        <td id="totalKeseluruhan">0</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <script>
+    const tbody = document.querySelector("#pegawaiTable tbody");
+    const totalEl = document.getElementById("totalKeseluruhan");
+    let totalKeseluruhan = 0;
+
+    // Fungsi untuk menghitung gaji
+    function hitungGaji(jabatan, status) {
+      let gajiPokok;
+      if (jabatan === "Manajer") gajiPokok = 15000000;
+      else if (jabatan === "Asisten Manajer") gajiPokok = 10000000;
+      else gajiPokok = 5000000;
+
+      const tunjanganJabatan = gajiPokok * 0.15;
+      const bpjs = gajiPokok * 0.10;
+      const tunjanganKeluarga = (status.toLowerCase() === "menikah") ? gajiPokok * 0.20 : 0;
+      const totalGaji = gajiPokok + tunjanganJabatan + bpjs + tunjanganKeluarga;
+
+      return { gajiPokok, tunjanganJabatan, bpjs, tunjanganKeluarga, totalGaji };
+    }
+
+    // Fungsi untuk menambah row ke tabel
+    function tambahPegawai(pegawai) {
+      const gaji = hitungGaji(pegawai.jabatan, pegawai.status);
+      totalKeseluruhan += gaji.totalGaji;
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${pegawai.nama}</td>
+        <td>${pegawai.umur}</td>
+        <td>${pegawai.jabatan}</td>
+        <td>${pegawai.status}</td>
+        <td>Rp ${gaji.gajiPokok.toLocaleString()}</td>
+        <td>Rp ${gaji.tunjanganJabatan.toLocaleString()}</td>
+        <td>Rp ${gaji.bpjs.toLocaleString()}</td>
+        <td>Rp ${gaji.tunjanganKeluarga.toLocaleString()}</td>
+        <td>Rp ${gaji.totalGaji.toLocaleString()}</td>
+      `;
+      tbody.appendChild(row);
+
+      totalEl.textContent = `Rp ${totalKeseluruhan.toLocaleString()}`;
+    }
+
+    // Event form submit
+    document.getElementById("pegawaiForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const pegawai = {
+        nama: document.getElementById("nama").value,
+        umur: parseInt(document.getElementById("umur").value),
+        jabatan: document.getElementById("jabatan").value,
+        status: document.getElementById("status").value
+      };
+
+      tambahPegawai(pegawai);
+
+      // Reset form
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
