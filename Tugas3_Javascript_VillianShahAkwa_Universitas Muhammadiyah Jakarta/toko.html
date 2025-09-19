@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manajemen Produk Toko</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    .produk {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .produk strong {
+      color: #e91e63;
+    }
+    input, button {
+      margin: 5px 0;
+      padding: 8px;
+    }
+    input {
+      width: 200px;
+    }
+    .section {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📦 Daftar Produk Toko</h1>
+
+  🔍 <input type="text" id="searchInput" placeholder="Cari produk..." oninput="tampilkanProduk()" />
+
+  <div id="daftar-produk"></div>
+
+  <div class="section">
+    <h2>➕ Tambah Produk</h2>
+    <input type="text" id="nama" placeholder="Nama produk" />
+    <input type="number" id="harga" placeholder="Harga" />
+    <input type="number" id="stok" placeholder="Stok" />
+    <button onclick="tambahProduk()">Tambah</button>
+  </div>
+
+  <div class="section">
+    <h2>✏️ Edit Produk</h2>
+    <input type="number" id="editId" placeholder="ID produk yang mau diedit" />
+    <input type="text" id="editNama" placeholder="Nama baru" />
+    <input type="number" id="editHarga" placeholder="Harga baru" />
+    <input type="number" id="editStok" placeholder="Stok baru" />
+    <button onclick="editProduk()">Edit</button>
+  </div>
+
+  <div class="section">
+    <h2>❌ Hapus Produk</h2>
+    <input type="number" id="hapusId" placeholder="ID produk yang ingin dihapus" />
+    <button onclick="hapusProduk()">Hapus</button>
+  </div>
+
+  <script>
+    let produkToko = [];
+
+    // Load dari localStorage jika ada
+    if (localStorage.getItem("produkToko")) {
+      produkToko = JSON.parse(localStorage.getItem("produkToko"));
+    } else {
+      produkToko = [
+        { id: 1, nama: "Laptop", harga: 7000000, stok: 5 },
+        { id: 2, nama: "Mouse", harga: 200000, stok: 10 },
+        { id: 3, nama: "Keyboard", harga: 350000, stok: 7 },
+      ];
+      simpanData(); // simpan default
+    }
+
+    function simpanData() {
+      localStorage.setItem("produkToko", JSON.stringify(produkToko));
+    }
+
+    function tampilkanProduk() {
+      const keyword = document.getElementById("searchInput").value.toLowerCase();
+      const container = document.getElementById("daftar-produk");
+      container.innerHTML = "";
+
+      const hasilFilter = produkToko.filter(p => p.nama.toLowerCase().includes(keyword));
+
+      if (hasilFilter.length === 0) {
+        container.innerHTML = "<p>(Tidak ada produk ditemukan)</p>";
+        return;
+      }
+
+      hasilFilter.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "produk";
+        div.innerHTML = `
+          <p><strong>ID:</strong> ${p.id}</p>
+          <p><strong>Nama:</strong> ${p.nama}</p>
+          <p><strong>Harga:</strong> Rp${p.harga.toLocaleString()}</p>
+          <p><strong>Stok:</strong> ${p.stok}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function tambahProduk() {
+      const nama = document.getElementById("nama").value.trim();
+      const harga = parseInt(document.getElementById("harga").value);
+      const stok = parseInt(document.getElementById("stok").value);
+
+      if (!nama || isNaN(harga) || isNaN(stok)) {
+        alert("⚠️ Harap isi semua field dengan benar.");
+        return;
+      }
+
+      const idBaru = produkToko.length > 0 ? produkToko[produkToko.length - 1].id + 1 : 1;
+      produkToko.push({ id: idBaru, nama, harga, stok });
+      simpanData();
+
+      alert(`✅ Produk "${nama}" berhasil ditambahkan!`);
+      document.getElementById("nama").value = "";
+      document.getElementById("harga").value = "";
+      document.getElementById("stok").value = "";
+      tampilkanProduk();
+    }
+
+    function hapusProduk() {
+      const id = parseInt(document.getElementById("hapusId").value);
+      const index = produkToko.findIndex(p => p.id === id);
+
+      if (index !== -1) {
+        const nama = produkToko[index].nama;
+        produkToko.splice(index, 1);
+        simpanData();
+        alert(`❌ Produk "${nama}" berhasil dihapus.`);
+      } else {
+        alert(`⚠️ Produk dengan ID ${id} tidak ditemukan.`);
+      }
+
+      document.getElementById("hapusId").value = "";
+      tampilkanProduk();
+    }
+
+    function editProduk() {
+      const id = parseInt(document.getElementById("editId").value);
+      const nama = document.getElementById("editNama").value.trim();
+      const harga = parseInt(document.getElementById("editHarga").value);
+      const stok = parseInt(document.getElementById("editStok").value);
+
+      const index = produkToko.findIndex(p => p.id === id);
+
+      if (index !== -1) {
+        if (nama) produkToko[index].nama = nama;
+        if (!isNaN(harga)) produkToko[index].harga = harga;
+        if (!isNaN(stok)) produkToko[index].stok = stok;
+
+        simpanData();
+        alert(`✏️ Produk ID ${id} berhasil diedit.`);
+      } else {
+        alert(`⚠️ Produk dengan ID ${id} tidak ditemukan.`);
+      }
+
+      document.getElementById("editId").value = "";
+      document.getElementById("editNama").value = "";
+      document.getElementById("editHarga").value = "";
+      document.getElementById("editStok").value = "";
+      tampilkanProduk();
+    }
+
+    // Tampilkan saat pertama kali
+    tampilkanProduk();
+  </script>
+</body>
+</html>
+  
