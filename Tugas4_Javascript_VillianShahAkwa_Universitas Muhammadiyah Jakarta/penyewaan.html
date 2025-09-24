@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Manajemen Transportasi</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+
+      /* Background gambar jalan malam */
+      background: url('cars.gif') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    h1 {
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input, select, button {
+      padding: 10px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: #4CAF50;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .actions button {
+      background: #f44336;
+      margin: 2px;
+    }
+    .actions button:hover {
+      background: #d32f2f;
+    }
+
+    .search-box {
+      margin-bottom: 15px;
+    }
+
+    .reset-btn {
+      background: #e91e63;
+      margin-top: 10px;
+    }
+    .reset-btn:hover {
+      background: #c2185b;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sistem Manajemen Transportasi</h1>
+  <div class="container">
+    <h2>Tambah Penyewaan Kendaraan</h2>
+    <form id="formPelanggan">
+      <input type="text" id="nama" placeholder="Nama Pelanggan" required>
+      <input type="tel" id="telepon" placeholder="Nomor Telepon" required>
+      <select id="kendaraan" required>
+        <option value="">-- Pilih Kendaraan --</option>
+        <option>Ferrari Sf90 Spider</option>
+        <option>Lamborghini Aventador SVJ</option>
+        <option>Mercedes AMG GT</option>
+        <option>Bugatti Chiron</option>
+        <option>Nissan GT-R</option>
+      </select>
+      <button type="submit">Tambah Penyewaan</button>
+    </form>
+
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Cari pelanggan...">
+    </div>
+
+    <h2>Daftar Pelanggan</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>Nomor Telepon</th>
+          <th>Kendaraan</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="daftarPelanggan">
+        <tr><td colspan="5">Belum ada pelanggan yang menyewa kendaraan</td></tr>
+      </tbody>
+    </table>
+
+    <button class="reset-btn" onclick="resetData()">🔄 Reset Semua Data</button>
+  </div>
+
+  <script>
+    // =====================
+    // OOP: Class Pelanggan
+    // =====================
+    class Pelanggan {
+      constructor(nama, nomorTelepon, kendaraanDisewa) {
+        this.nama = nama;
+        this.nomorTelepon = nomorTelepon;
+        this.kendaraanDisewa = kendaraanDisewa;
+      }
+    }
+
+    // =====================
+    // OOP: Sistem Transportasi
+    // =====================
+    class SistemTransportasi {
+      constructor() {
+        this.daftarPelanggan = JSON.parse(localStorage.getItem("pelanggan")) || [];
+      }
+
+      simpanKeStorage() {
+        localStorage.setItem("pelanggan", JSON.stringify(this.daftarPelanggan));
+      }
+
+      tambahPelanggan(pelanggan) {
+        this.daftarPelanggan.push(pelanggan);
+        this.simpanKeStorage();
+        this.tampilkanDaftar();
+      }
+
+      hapusPelanggan(index) {
+        this.daftarPelanggan.splice(index, 1);
+        this.simpanKeStorage();
+        this.tampilkanDaftar();
+      }
+
+      tampilkanDaftar(filter = "") {
+        const tbody = document.getElementById("daftarPelanggan");
+        tbody.innerHTML = "";
+
+        const dataTampil = this.daftarPelanggan.filter(p =>
+          p.nama.toLowerCase().includes(filter.toLowerCase())
+        );
+
+        if (dataTampil.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5">Tidak ada data pelanggan</td></tr>`;
+        } else {
+          dataTampil.forEach((p, index) => {
+            const row = `
+              <tr>
+                <td>${index + 1}</td>
+                <td>${p.nama}</td>
+                <td>${p.nomorTelepon}</td>
+                <td>${p.kendaraanDisewa}</td>
+                <td class="actions">
+                  <button onclick="sistem.hapusPelanggan(${index})">Hapus</button>
+                </td>
+              </tr>
+            `;
+            tbody.innerHTML += row;
+          });
+        }
+      }
+    }
+
+    // =====================
+    // Inisialisasi Sistem
+    // =====================
+    const sistem = new SistemTransportasi();
+    sistem.tampilkanDaftar();
+
+    // =====================
+    // Event Tambah
+    // =====================
+    document.getElementById("formPelanggan").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value;
+      const telepon = document.getElementById("telepon").value;
+      const kendaraan = document.getElementById("kendaraan").value;
+      const pelangganBaru = new Pelanggan(nama, telepon, kendaraan);
+      sistem.tambahPelanggan(pelangganBaru);
+      this.reset();
+    });
+
+    // =====================
+    // Event Cari
+    // =====================
+    document.getElementById("search").addEventListener("input", function() {
+      sistem.tampilkanDaftar(this.value);
+    });
+
+    // =====================
+    // Reset Semua Data
+    // =====================
+    function resetData() {
+      if (confirm("Yakin ingin menghapus semua data pelanggan?")) {
+        localStorage.removeItem("pelanggan");
+        sistem.daftarPelanggan = [];
+        sistem.tampilkanDaftar();
+      }
+    }
+  </script>
+</body>
+</html>
