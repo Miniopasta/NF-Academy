@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Manajemen Produk</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f4f8;
+      color: #2c3e50;
+    }
+    h2 {
+      text-align: center;
+      color: #34495e;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    input {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      flex: 1;
+    }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .btn-primary { background: #3498db; color: #fff; }
+    .btn-danger { background: #e74c3c; color: #fff; }
+    .btn-secondary { background: #2ecc71; color: #fff; }
+    .btn-warning { background: #f39c12; color: #fff; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #3498db;
+      color: #fff;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Manajemen Produk Toko Online</h2>
+
+    <!-- Form Tambah / Edit Produk -->
+    <form id="produkForm">
+      <input type="number" id="id" placeholder="ID Produk" required>
+      <input type="text" id="nama" placeholder="Nama Produk" required>
+      <input type="number" id="harga" placeholder="Harga Produk" required>
+      <button type="submit" class="btn-primary" id="formButton">Tambah Produk</button>
+    </form>
+
+    <!-- Tabel Produk -->
+    <div id="output"></div>
+  </div>
+
+  <script>
+    // **Data Produk**
+    let produkList = [
+      { id: 1, nama: "Laptop", harga: 12000000 },
+      { id: 2, nama: "Smartphone", harga: 5000000 },
+      { id: 3, nama: "Tablet", harga: 7000000 },
+      { id: 4, nama: "Headphone", harga: 1500000 },
+      { id: 5, nama: "Smartwatch", harga: 2500000 }
+    ];
+
+    // **State untuk mode edit**
+    let editMode = false;
+    let editId = null;
+
+    // **Menambahkan Produk dengan Spread Operator**
+    function tambahProduk(id, nama, harga) {
+      const produkBaru = { id, nama, harga };
+      produkList = [...produkList, produkBaru]; // Spread Operator
+      alert(`Produk ${nama} berhasil ditambahkan!`);
+      tampilkanProduk();
+    }
+
+    // **Menghapus Produk dengan Rest Parameter**
+    function hapusProduk(...id) {
+      produkList = produkList.filter(produk => !id.includes(produk.id));
+      alert(`Produk dengan id ${id} berhasil dihapus!`);
+      tampilkanProduk();
+    }
+
+    // **Edit Produk**
+    function editProduk(id) {
+      const produk = produkList.find(p => p.id === id);
+      if (produk) {
+        document.getElementById("id").value = produk.id;
+        document.getElementById("nama").value = produk.nama;
+        document.getElementById("harga").value = produk.harga;
+        document.getElementById("formButton").innerText = "Update Produk";
+        editMode = true;
+        editId = id;
+      }
+    }
+
+    // **Update Produk**
+    function updateProduk(id, nama, harga) {
+      produkList = produkList.map(p =>
+        p.id === id ? { ...p, nama, harga } : p
+      );
+      alert(`Produk ID ${id} berhasil diperbarui!`);
+      tampilkanProduk();
+      resetForm();
+    }
+
+    // **Reset Form ke mode tambah**
+    function resetForm() {
+      document.getElementById("produkForm").reset();
+      document.getElementById("formButton").innerText = "Tambah Produk";
+      editMode = false;
+      editId = null;
+    }
+
+    // **Menampilkan Produk dengan Destructuring**
+    function tampilkanProduk() {
+      const output = document.getElementById("output");
+      output.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Produk</th>
+              <th>Harga</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${produkList.map(({ id, nama, harga }) => `
+              <tr>
+                <td>${id}</td>
+                <td>${nama}</td>
+                <td>Rp${harga.toLocaleString()}</td>
+                <td>
+                  <button class="btn-warning" onclick="editProduk(${id})">Edit</button>
+                  <button class="btn-danger" onclick="hapusProduk(${id})">Hapus</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // **Form Submit**
+    document.getElementById("produkForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const id = parseInt(document.getElementById("id").value);
+      const nama = document.getElementById("nama").value;
+      const harga = parseInt(document.getElementById("harga").value);
+
+      if (editMode) {
+        updateProduk(editId, nama, harga);
+      } else {
+        tambahProduk(id, nama, harga);
+      }
+
+      this.reset(); // kosongkan form setelah submit
+      resetForm();
+    });
+
+    // tampilkan produk awal saat halaman dibuka
+    window.onload = tampilkanProduk;
+  </script>
+</body>
+</html>
